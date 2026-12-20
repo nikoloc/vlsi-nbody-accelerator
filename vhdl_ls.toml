@@ -1,0 +1,9 @@
+standard = "2008"
+preferred_case = "lower"
+
+[libraries.project]
+files = ["src/*.vhd", "pkg/*.vhd", "tb/*.vhd"]
+is_third_party = false
+
+[lint]
+unused = "error"
