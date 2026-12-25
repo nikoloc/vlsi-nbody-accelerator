@@ -2,12 +2,11 @@ NVC := nvc --std=2008
 WORK := build/work
 NVCW := $(NVC) --work=$(WORK)
 
-SRC := src/sqrt_stage.vhd src/sqrt.vhd
+SRC := src/sqrt_stage.vhd src/sqrt.vhd src/div.vhd
 
-TBS := sqrt_seq_tb sqrt_pipelined_tb
+TBS := sqrt_seq_tb sqrt_pipelined_tb div_seq_tb div_pipelined_tb
 
-.PHONY: all compile $(TBS) $(addprefix wave-,$(TBS)) clean
-.SECONDARY:
+.PHONY: all compile $(TBS) clean
 
 all: $(TBS)
 
