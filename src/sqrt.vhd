@@ -19,7 +19,7 @@ entity sqrt is
     );
 end entity;
 
-architecture Behavioral_sqrt_seq of sqrt is
+architecture behavioral_sqrt_seq of sqrt is
     -- we have G_IN_BW / 2 iterations, rounded up, + G_OUT_FRAC
     constant ITERATIONS : natural := (G_IN_BW + 1) / 2 + G_OUT_FRAC;
     constant IN_SHIFT_BW : natural := 2 * ITERATIONS;
@@ -129,7 +129,7 @@ begin
     valid_out <= '1' when current_state = state_result else '0';
 end architecture;
 
-architecture Behavioral_sqrt_pipelined of sqrt is
+architecture behavioral_sqrt_pipelined of sqrt is
     constant STAGES : natural := (G_IN_BW + 1) / 2 + G_OUT_FRAC;
     constant SHIFT_BW : natural := 2 * STAGES;
     constant REM_BW : natural := STAGES + 2;
