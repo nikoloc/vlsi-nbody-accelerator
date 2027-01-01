@@ -11,10 +11,10 @@ entity sqrt is
     port(
         clk : in std_logic;
         reset : in std_logic;
-        d_in : in std_logic_vector(G_IN_BW - 1 downto 0);
+        d_in : in unsigned(G_IN_BW - 1 downto 0);
         valid_in : in std_logic;
 
-        d_out : out std_logic_vector(G_OUT_BW - 1 downto 0);
+        d_out : out unsigned(G_OUT_BW - 1 downto 0);
         valid_out : out std_logic
     );
 end entity;
@@ -99,7 +99,7 @@ begin
                         -- load a value, we may do this only when the data is valid but it makes no diff
                         -- load it into the high bits of a register, the lower ones are zeros
                         -- note: this prepads the number with a zero if its size is odd
-                        in_shift <= shift_left(resize(unsigned(d_in), IN_SHIFT_BW), 2 * G_OUT_FRAC);
+                        in_shift <= shift_left(resize(d_in, IN_SHIFT_BW), 2 * G_OUT_FRAC);
                         remainder <= (others => '0');
                         root <= (others => '0');
                     when state_calc =>
@@ -125,7 +125,7 @@ begin
         end if;
     end process;
 
-    d_out <= std_logic_vector(resize(root, G_OUT_BW));
+    d_out <= resize(root, G_OUT_BW);
     valid_out <= '1' when current_state = state_result else '0';
 end architecture;
 
@@ -144,7 +144,7 @@ architecture behavioral_sqrt_pipelined of sqrt is
     signal rems : rems_arr_t;
     signal valids : valids_arr_t;
 begin
-    shifts(0) <= shift_left(resize(unsigned(d_in), SHIFT_BW), 2 * G_OUT_FRAC);
+    shifts(0) <= shift_left(resize(d_in, SHIFT_BW), 2 * G_OUT_FRAC);
     roots(0) <= (others => '0');
     rems(0) <= (others => '0');
     valids(0) <= valid_in;
@@ -170,6 +170,6 @@ begin
         );
     end generate;
 
-    d_out <= std_logic_vector(resize(roots(STAGES), G_OUT_BW));
+    d_out <= resize(roots(STAGES), G_OUT_BW);
     valid_out <= valids(STAGES);
 end architecture;

@@ -84,39 +84,5 @@ begin
     end process;
 
     busy <= '1' when current_state = state_busy else '0';
-    -- TODO: see with professor if this is good enough
     done <= '1' when current_state = state_idle else '0';
-
-    sqrt: entity work.sqrt(behavioral_sqrt_pipelined)
-        generic map(
-            G_IN_BW => 30,
-            G_OUT_BW => 23,
-            G_OUT_FRAC => 8
-        )
-
-        port map(
-            clk => clk,
-            reset => reset,
-            d_in => open,
-            valid_in => open,
-            d_out => open,
-            valid_out => open
-        );
-
-    div: entity work.div(behavioral_div_pipelined)
-        generic map(
-            G_DIVIDEND_BW => 41,
-            G_DIVISOR_BW => 32,
-            G_QUOT_BW => 32
-        )
-
-        port map(
-            clk => clk,
-            reset => reset,
-            dividend => open,
-            divisor => open,
-            valid_in => open,
-            quotient => open,
-            valid_out => open
-        );
 end architecture;

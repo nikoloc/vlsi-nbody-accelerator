@@ -11,10 +11,10 @@ entity div is
     port (
         clk       : in  std_logic;
         reset     : in  std_logic;
-        dividend  : in  std_logic_vector(G_DIVIDEND_BW - 1 downto 0);
-        divisor   : in  std_logic_vector(G_DIVISOR_BW - 1 downto 0);
+        dividend  : in  unsigned(G_DIVIDEND_BW - 1 downto 0);
+        divisor   : in  unsigned(G_DIVISOR_BW - 1 downto 0);
         valid_in  : in  std_logic;
-        quotient  : out std_logic_vector(G_QUOT_BW - 1 downto 0);
+        quotient  : out unsigned(G_QUOT_BW - 1 downto 0);
         valid_out : out std_logic
     );
 end entity div;
@@ -53,8 +53,8 @@ begin
                                 quotient  <= (others => '1');
                                 valid_out <= '1';
                             else
-                                r_reg   <= resize(unsigned(dividend), C_W);
-                                d_reg   <= shift_left(resize(unsigned(divisor), C_W), G_QUOT_BW - 1);
+                                r_reg   <= resize(dividend, C_W);
+                                d_reg   <= shift_left(resize(divisor, C_W), G_QUOT_BW - 1);
                                 q_reg   <= (others => '0');
                                 cnt_reg <= G_QUOT_BW - 1;
                                 state   <= RUN;
@@ -72,9 +72,9 @@ begin
 
                         if cnt_reg = 0 then
                             if r_reg >= d_reg then
-                                quotient <= std_logic_vector(q_reg(G_QUOT_BW - 2 downto 0) & '1');
+                                quotient <= q_reg(G_QUOT_BW - 2 downto 0) & '1';
                             else
-                                quotient <= std_logic_vector(q_reg(G_QUOT_BW - 2 downto 0) & '0');
+                                quotient <= q_reg(G_QUOT_BW - 2 downto 0) & '0';
                             end if;
                             valid_out <= '1';
                             state     <= IDLE;
@@ -128,8 +128,8 @@ begin
                         quot_pipe(0) <= (others => '1');
                     else
                         zero_pipe(0) <= '0';
-                        v_rem  := resize(unsigned(dividend), C_W);
-                        v_div  := shift_left(resize(unsigned(divisor), C_W), G_QUOT_BW - 1);
+                        v_rem  := resize(dividend, C_W);
+                        v_div  := shift_left(resize(divisor, C_W), G_QUOT_BW - 1);
                         v_quot := (others => '0');
                         if v_rem >= v_div then
                             v_rem := v_rem - v_div;
@@ -178,7 +178,7 @@ begin
         end if;
     end process;
 
-    quotient  <= std_logic_vector(quot_pipe(G_QUOT_BW - 1));
+    quotient  <= quot_pipe(G_QUOT_BW - 1);
     valid_out <= valid_pipe(G_QUOT_BW - 1);
 
 end architecture Behavioral_div_pipelined;
