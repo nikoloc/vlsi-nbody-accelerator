@@ -9,6 +9,9 @@ package nbody_util is
     function round_down(x : signed; s : positive; bw : positive) return signed;
     function round_closest(x : unsigned; s : positive; bw : positive) return unsigned;
     function round_closest(x : signed; s : positive; bw : positive) return signed;
+
+    -- takes a value `x` and saturates it and cuts it to `bw` bits. assumes the bitlength of `x` is greater than `bw`.
+    function saturate(x : signed; bw : positive) return signed;
 end package;
 
 package body nbody_util is
@@ -34,5 +37,21 @@ package body nbody_util is
     begin
         sum := x + shift_left(to_signed(1, x'length), s - 1);
         return resize(shift_right(sum, s), bw);
+    end function;
+
+    function saturate(x : signed; bw : positive) return signed is
+        variable max_value : signed(bw - 1 downto 0) := (others => '1');
+        variable min_value : signed(bw - 1 downto 0) := (others => '0');
+    begin
+        max_value(bw - 1) := '0';
+        min_value(bw - 1) := '1';
+
+        if x < min_value then
+            return min_value;
+        elsif x > max_value then
+            return max_value;
+        else
+            return resize(x, bw);
+        end if;
     end function;
 end package body;
